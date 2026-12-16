@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Parlons Français</title>
+<meta name="claude:search" content="Portfolio site for a private French tutor in Toronto, with online and in-person lessons. Includes an about section with a career timeline, services, a French level quiz, lesson pricing, a TEF/TCF Canada exam program, booking links and an FAQ. Ivory, navy and burgundy design with light and dark modes and an English/French toggle.">
 <meta name="description" content="Private online French lessons for beginners to advanced learners. Personalized plans, conversation practice, grammar, and DELF/TEF/TCF preparation. Book a lesson today.">
 <meta property="og:title" content="Parlons Français | Private French Lessons Online">
 <meta property="og:description" content="Learn French with confidence. Personalized online lessons, a free level quiz, and easy booking.">
@@ -86,7 +87,7 @@ section{scroll-margin-top:120px}
 .arch-wrap{position:relative;max-width:380px;width:100%;justify-self:center}
 .arch-wrap::before{content:"";position:absolute;inset:14px -14px -14px 14px;border:1.5px solid var(--accent);border-radius:999px 999px 20px 20px;z-index:0}
 .arch{position:relative;z-index:1;aspect-ratio:4/5;border-radius:999px 999px 18px 18px;background:var(--surface-2);border:1px solid var(--line);overflow:hidden;display:grid;place-items:center}
-.arch img{width:100%;height:100%;object-fit:cover}
+.arch img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
 .arch .empty{display:grid;justify-items:center;gap:.5rem;color:var(--muted);font-size:.85rem;padding-top:4rem}
 .arch svg{width:55%;height:auto;color:var(--line);opacity:.9}
 .badge{position:absolute;z-index:2;left:-1rem;bottom:2.2rem;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:.6rem .9rem;font-size:.82rem;box-shadow:0 8px 24px rgb(0 0 0 / .08)}
@@ -114,13 +115,14 @@ dd{margin:0;min-width:0}
 
 /* services */
 .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem}
+.cards.two{grid-template-columns:repeat(2,1fr);max-width:780px}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:1.6rem;display:flex;flex-direction:column;gap:.7rem;min-width:0}
 .band.alt .card{background:var(--bg)}
 .card .kicker{font:italic 400 1.05rem var(--display);color:var(--accent)}
 .card h3{font-size:1.35rem}
 .card p{color:var(--muted);font-size:.98rem}
 @media (max-width:900px){.cards{grid-template-columns:1fr 1fr}}
-@media (max-width:600px){.cards{grid-template-columns:1fr}}
+@media (max-width:600px){.cards{grid-template-columns:1fr}.cards.two{grid-template-columns:1fr}}
 
 /* quiz */
 .quiz{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(2rem,5vw,4rem);align-items:start}
@@ -132,6 +134,16 @@ dd{margin:0;min-width:0}
 .opts{display:grid;gap:.6rem}
 .opt{font:500 1rem var(--body);text-align:left;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:.85rem 1rem;cursor:pointer;transition:border-color .2s,background .2s}
 .opt:hover{border-color:var(--accent);background:var(--accent-soft)}
+.q-meta{gap:1rem}
+.opt-dk{color:var(--muted);font-weight:400;border-style:dashed}
+.score{color:var(--muted);font-size:.95rem;margin-top:.4rem}
+.bd{display:grid;gap:.45rem;margin-top:1rem;max-width:22rem}
+.bd-row{display:grid;grid-template-columns:2rem 1fr 2.2rem;align-items:center;gap:.7rem;font-size:.85rem}
+.bd-l{font-weight:600;letter-spacing:.06em}
+.bd-n{color:var(--muted);text-align:right;font-variant-numeric:tabular-nums}
+.pips{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
+.pips i{height:8px;border-radius:4px;background:var(--line)}
+.pips i.f{background:var(--accent)}
 .linkbtn{font:500 .85rem var(--body);background:none;border:0;color:var(--muted);text-decoration:underline;text-underline-offset:3px;cursor:pointer;margin-top:1.2rem;padding:0}
 .res-level{font:italic 400 clamp(2.4rem,6vw,3.4rem)/1 var(--display);color:var(--accent);margin:.3rem 0 1rem}
 .res p{color:var(--muted);margin-bottom:1rem}
@@ -233,11 +245,6 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:1rem 2rem;justify-content:space-bet
 <body>
 <a class="skip" href="#main" data-i18n="skip"></a>
 
-<div class="strip" id="strip"><div class="wrap">
-  <span data-i18n="strip"></span>
-  <button type="button" id="stripHide" data-i18n="hide"></button>
-</div></div>
-
 <header class="top"><div class="wrap bar">
   <a class="logo" href="#top"><span class="mark">PF</span><span>Parlons Français</span></a>
   <nav class="nav" aria-label="Main">
@@ -245,7 +252,6 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:1rem 2rem;justify-content:space-bet
     <a href="#services" data-i18n="nav_services"></a>
     <a href="#quiz" data-i18n="nav_quiz"></a>
     <a href="#pricing" data-i18n="nav_pricing"></a>
-    <a href="#reviews" data-i18n="nav_reviews"></a>
     <a href="#faq" data-i18n="nav_faq"></a>
   </nav>
   <div class="lang" role="group" aria-label="Language">
@@ -350,23 +356,20 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:1rem 2rem;justify-content:space-bet
     <p data-i18n="pr_p"></p>
   </div>
   <div class="intro rv">
-    <div><h3><span data-i18n="intro_h"></span> <span class="ph" style="font:400 .8rem var(--body)" data-i18n="optional"></span></h3><p data-i18n="intro_p"></p></div>
+    <div><h3><span data-i18n="intro_h"></span></h3><p data-i18n="intro_p"></p></div>
     <a class="btn btn-primary js-book js-intro" href="#book" data-i18n="cta_intro"></a>
   </div>
-  <div class="cards">
+  <div class="cards two">
     <article class="card price-card rv"><span class="dur" data-i18n="d30"></span>
-      <div class="price"><span class="ph">$ —</span><small data-i18n="per"></small></div>
+      <div class="price"><span>$25</span><small data-i18n="per"></small></div>
       <ul><li data-i18n="p30a"></li><li data-i18n="p30b"></li><li data-i18n="p30c"></li></ul>
       <a class="btn btn-ghost js-book js-len" href="#book" data-len="30" data-i18n="cta_now"></a></article>
-    <article class="card price-card rv"><span class="dur" data-i18n="d45"></span>
-      <div class="price"><span class="ph">$ —</span><small data-i18n="per"></small></div>
-      <ul><li data-i18n="p45a"></li><li data-i18n="p45b"></li><li data-i18n="p45c"></li></ul>
-      <a class="btn btn-ghost js-book js-len" href="#book" data-len="45" data-i18n="cta_now"></a></article>
     <article class="card price-card rv"><span class="dur" data-i18n="d60"></span>
-      <div class="price"><span class="ph">$ —</span><small data-i18n="per"></small></div>
+      <div class="price"><span>$40</span><small data-i18n="per"></small></div>
       <ul><li data-i18n="p60a"></li><li data-i18n="p60b"></li><li data-i18n="p60c"></li></ul>
       <a class="btn btn-ghost js-book js-len" href="#book" data-len="60" data-i18n="cta_now"></a></article>
   </div>
+  <p class="note" data-i18n="pay_note"></p>
   <article class="tef rv" id="tef">
     <div>
       <p class="eyebrow" data-i18n="tef_eb"></p>
@@ -389,10 +392,10 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:1rem 2rem;justify-content:space-bet
         <li><div><h4 data-i18n="ph4_h"></h4><p data-i18n="ph4_p"></p></div></li>
       </ol>
       <dl class="facts">
-        <div><dt data-i18n="tf_dur"></dt><dd><span class="ph" data-i18n="tf_dur_v"></span></dd></div>
-        <div><dt data-i18n="tf_sess"></dt><dd><span class="ph" data-i18n="tf_sess_v"></span></dd></div>
-        <div><dt data-i18n="tf_price"></dt><dd><span class="ph" data-i18n="tf_price_v"></span></dd></div>
-        <div><dt data-i18n="tf_tz"></dt><dd><span class="ph" data-i18n="tf_tz_v"></span></dd></div>
+        <div><dt data-i18n="tf_dur"></dt><dd data-i18n="tf_dur_v"></dd></div>
+        <div><dt data-i18n="tf_sess"></dt><dd data-i18n="tf_sess_v"></dd></div>
+        <div><dt data-i18n="tf_price"></dt><dd data-i18n="tf_price_v"></dd></div>
+        <div><dt data-i18n="tf_tz"></dt><dd data-i18n="tf_tz_v"></dd></div>
       </dl>
     </div>
   </article>
@@ -409,17 +412,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:1rem 2rem;justify-content:space-bet
   </div>
 </div></section>
 
-<section id="reviews" class="band"><div class="wrap">
-  <div class="sec-head rv"><p class="eyebrow" data-i18n="nav_reviews"></p><h2 data-i18n="rev_h2"></h2></div>
-  <div class="cards rev">
-    <figure class="card rv" style="margin:0"><blockquote class="ph" data-i18n="rev_q"></blockquote><cite class="ph" data-i18n="rev_c"></cite></figure>
-    <figure class="card rv" style="margin:0"><blockquote class="ph" data-i18n="rev_q"></blockquote><cite class="ph" data-i18n="rev_c"></cite></figure>
-    <figure class="card rv" style="margin:0"><blockquote class="ph" data-i18n="rev_q"></blockquote><cite class="ph" data-i18n="rev_c"></cite></figure>
-  </div>
-  <p class="note" data-i18n="rev_note"></p>
-</div></section>
-
-<section id="book" class="band alt"><div class="wrap">
+<section id="book" class="band"><div class="wrap">
   <div class="book">
     <div class="info rv">
       <p class="eyebrow" data-i18n="book_eb"></p>
@@ -435,7 +428,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:1rem 2rem;justify-content:space-bet
       <div class="field full"><label for="f-intent" data-i18n="l_intent"></label>
         <select id="f-intent"><option value="book" data-i18n="o_book"></option><option value="intro" data-i18n="o_intro"></option><option value="question" data-i18n="o_question"></option></select></div>
       <div class="field"><label for="f-len" data-i18n="l_len"></label>
-        <select id="f-len"><option value="30" data-i18n="d30"></option><option value="45" selected data-i18n="d45"></option><option value="60" data-i18n="d60"></option></select></div>
+        <select id="f-len"><option value="30" selected data-i18n="d30"></option><option value="60" data-i18n="d60"></option></select></div>
       <div class="field"><label for="f-level" data-i18n="l_level"></label>
         <select id="f-level"><option value="unsure" data-i18n="lv_unsure"></option><option value="beginner" data-i18n="lv_beg"></option><option value="A1">A1</option><option value="A2">A2</option><option value="B1">B1</option><option value="B2">B2</option><option value="C1">C1+</option></select></div>
       <div class="field"><label for="f-day" data-i18n="l_day"></label>
@@ -446,6 +439,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:1rem 2rem;justify-content:space-bet
       <div class="field"><label for="f-email" data-i18n="l_email"></label><input id="f-email" type="email" autocomplete="email"></div>
       <div class="field full"><label for="f-msg" data-i18n="l_msg"></label><textarea id="f-msg" data-i18n-ph="ph_msg"></textarea></div>
       <div class="field full"><button class="btn btn-primary" type="submit" data-i18n="send" style="justify-self:start"></button></div>
+      <p id="formStatus" role="status" style="grid-column:1/-1;margin:0;font-size:.95rem"></p>
       <div class="out" id="out" hidden>
         <p id="outNote"></p>
         <textarea id="outText" readonly aria-label="Request text"></textarea>
@@ -459,7 +453,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:1rem 2rem;justify-content:space-bet
   </div>
 </div></section>
 
-<section id="faq" class="band"><div class="wrap">
+<section id="faq" class="band alt"><div class="wrap">
   <div class="sec-head rv"><p class="eyebrow" data-i18n="nav_faq"></p><h2 data-i18n="faq_h2"></h2></div>
   <div class="faq rv">
     <details open><summary data-i18n="fq1"></summary><p data-i18n="fa1"></p></details>
@@ -479,6 +473,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:1rem 2rem;justify-content:space-bet
 <script>
 /* ---- EDIT THESE ---- */
 var CONFIG={
+  formEndpoint:"https://api.web3forms.com/submit",   /* form service URL, e.g. https://api.web3forms.com/submit or https://formspree.io/f/xxxx */
+  formKey:"9ff29fc0-f71c-4af1-bb83-55a5c0af842c",        /* Web3Forms access key (leave empty for Formspree) */
   calendarUrl:"https://cal.com/parlewithhosai", /* "Open my booking calendar" button */
   experience:[
     {when:{en:"May – Sep 2023",fr:"Mai – sept. 2023"},
@@ -506,18 +502,15 @@ var CONFIG={
   links:{                      /* one booking link per button type */
     intro:"https://cal.com/parlewithhosai/15min",
     "30":"https://cal.com/parlewithhosai/30min",
-    "45":"https://cal.com/parlewithhosai/45min",
     "60":"https://cal.com/parlewithhosai/60min"
   },               /* paste a Calendly / Cal.com / other booking link */
-  photoSrc:"/Users/adnansmacbookpro16/Downloads/hosaipic.png"                  /* paste an image URL or data: URI of your portrait */
+  photoSrc:"profile.jpg"                  /* file name of your portrait, kept next to index.html */
 };
 var DEFAULTS={name:"Your Name",email:"hello@yourdomain.com"};
 
 var I={
 en:{
 skip:"Skip to content",
-strip:"Outlined text is placeholder content. Replace it with your own details before sharing this page.",
-hide:"Hide",
 nav_about:"About",nav_services:"Services",nav_quiz:"Level quiz",nav_pricing:"Pricing",nav_reviews:"Reviews",nav_faq:"FAQ",
 cta_book:"Book a lesson",cta_services:"Explore my services",cta_now:"Book now",cta_intro:"Book a free intro",
 hero_eyebrow:"Private French lessons · Toronto and online",
@@ -547,29 +540,29 @@ s4_h:"School & university French",s4_p:"Homework help, grammar, reading, writing
 s5_h:"TEF Canada & TCF Canada",s5_p:"Practice across reading, listening, writing and speaking, with clear feedback on your written and spoken answers.",
 s6_h:"Lessons for adults",s6_p:"French for work, travel, settling in Canada and everyday life, with lessons built around what you need.",
 quiz_h2:"Find your French level",
-quiz_p:"Five quick questions about what you can already do. You’ll get an estimated CEFR level and a suggested lesson.",
-q_of:"Question {n} of 5",
-q1:"I can greet people, introduce myself and count to twenty.",
-q2:"I can order food, ask for directions and describe my daily routine.",
-q3:"I can talk about the past and future, and tell a short story.",
-q4:"I can follow a conversation at normal speed and explain my opinions.",
-q5:"I can discuss abstract topics and write a well-structured email or essay.",
-a0:"Not yet",a1:"With effort",a2:"Comfortably",back:"← Back",
+quiz_p:"Fifteen short questions, from beginner to advanced. You’ll get an estimated CEFR level, a score for each level and a suggested lesson.",
+q_of:"Question {n} of 15",pick_best:"Choose the best answer",dont_know:"I don’t know",score:"You answered {s} of {n} questions correctly.",
+ld0:"You’re at the very start. Sounds, greetings and everyday basics are the first steps.",
+ld1:"You can use familiar everyday phrases and introduce yourself.",
+ld2:"You can handle simple, routine situations and talk about the past and the near future.",
+ld3:"You can deal with most everyday situations and tell stories about the past.",
+ld4:"You can follow complex texts and express yourself fluently and accurately on many topics.",
+ld5:"You can understand demanding texts and use French flexibly for work and study.",
+back:"← Back",
 res_eb:"Your estimated level",retake:"Retake the quiz",res_sug:"Suggested lesson",
 lvl0:"Beginner",lvl1:"A1",lvl2:"A2",lvl3:"B1",lvl4:"B2",lvl5:"C1",
-sug0:"Beginner French, 45-minute lessons. We begin with sounds, key phrases and simple conversations.",
-sug1:"Beginner French or Conversation & pronunciation, 45-minute lessons.",
-sug2:"Conversation & pronunciation with some grammar, 45-minute lessons.",
-sug3:"Grammar, reading & writing alongside conversation, 45 or 60 minutes.",
+sug0:"Beginner French, 30-minute lessons. We begin with sounds, key phrases and simple conversations.",
+sug1:"Beginner French or Conversation & pronunciation, 30-minute lessons.",
+sug2:"Conversation & pronunciation with some grammar, 30-minute lessons.",
+sug3:"Grammar, reading & writing alongside conversation, 30 or 60 minutes.",
 sug4:"Customized private lessons or exam preparation, 60 minutes.",
 sug5:"Customized private lessons focused on nuance, register and writing, 60 minutes.",
 res_note:"This is a self-assessment, not an official CEFR test. We can confirm your level in a first lesson.",
-pr_h2:"Lesson packages & pricing",pr_p:"Individual lessons, online or in person in Toronto. The prices below are placeholders to replace.",
-d30:"30-minute lesson",d45:"45-minute lesson",d60:"60-minute lesson",per:"per lesson",
+pr_h2:"Lesson packages & pricing",pr_p:"Individual lessons, online or in person in Toronto.",
+d30:"30-minute lesson",d60:"60-minute lesson",per:"per lesson",
 p30a:"One focused skill or topic",p30b:"Quick speaking warm-up",p30c:"Short practice task",
-p45a:"Conversation plus one skill",p45b:"Corrections explained as we go",p45c:"Practice exercises after class",
 p60a:"Deeper work on grammar, writing or exam tasks",p60b:"Extended speaking practice",p60c:"Written lesson summary",
-intro_h:"Free introductory consultation",optional:"(optional)",
+intro_h:"Free introductory consultation",
 tef_eb:"Long-term program",
 tef_h:"French exam prep for Canadian PR",
 tef_p:"A structured program over several months for people who need an official French test result for a permanent residence application. It is built for students and professionals, whether you are starting French or building on what you know.",
@@ -582,10 +575,10 @@ ph1_h:"Assess and plan",ph1_p:"Level check, target score and a week-by-week stud
 ph2_h:"Build the foundation",ph2_p:"Grammar, vocabulary and pronunciation for the level you need.",
 ph3_h:"Train the four skills",ph3_p:"Listening, reading, writing and speaking, practised the way the exam tests them.",
 ph4_h:"Practice and feedback",ph4_p:"Practice across all four tested skills, with clear feedback on your written and spoken answers.",
-tf_dur:"Duration",tf_dur_v:"[e.g. 3–6 months]",
-tf_sess:"Sessions",tf_sess_v:"[e.g. 2 per week, 60 minutes]",
-tf_price:"Price",tf_price_v:"[Price per month or for the full program]",
-tf_tz:"Time zones",tf_tz_v:"[Add the time zones you teach in]",
+tf_dur:"Duration",tf_dur_v:"3–6 months, depending on your starting level and target score",
+tf_sess:"Sessions",tf_sess_v:"2 lessons per week, 60 minutes each",
+tf_price:"Price",tf_price_v:"Custom pricing. Contact me for a quote.",
+tf_tz:"Time zones",tf_tz_v:"EST (Eastern Time)",
 intro_p:"A short chat about your goals, a quick check of your level, and a chance to see if we’re a good fit.",
 why_eb:"Why this tutor",why_h2:"Why learn with me?",
 w1_h:"Personalized learning plans",w1_p:"Your goals set the syllabus, not a fixed textbook route.",
@@ -593,10 +586,6 @@ w2_h:"Interactive, engaging lessons",w2_p:"You do most of the talking, with acti
 w3_h:"Flexible online scheduling",w3_p:"Learn from anywhere and book times that fit your week.",
 w4_h:"A supportive, encouraging space",w4_p:"Mistakes are part of learning, and every lesson is a safe place to try.",
 w5_h:"Progress tracking and practice",w5_p:"Clear next steps and practical exercises so you can see how far you’ve come.",
-rev_h2:"Student testimonials",
-rev_q:"[Paste a real student review here, in their own words.]",
-rev_c:"[Student first name · level · what they achieved]",
-rev_note:"Only add genuine feedback from your own students, with their permission.",
 book_eb:"Booking & contact",book_h2:"Book a lesson or ask a question",
 book_p:"Choose a time that suits you, or send a question first. I’ll reply with available slots.",
 cal_btn:"Open my booking calendar",c_email:"Email",c_social:"LinkedIn",
@@ -605,23 +594,23 @@ l_len:"Lesson length",l_level:"Current level",lv_unsure:"Not sure",lv_beg:"Compl
 l_day:"Preferred days",day_any:"Any",day_wk:"Weekdays",day_we:"Weekends",
 l_time:"Time of day",t_am:"Morning",t_pm:"Afternoon",t_eve:"Evening",
 l_name:"Your name",l_email:"Your email",l_msg:"Message",ph_msg:"Tell me about your goals, deadlines or anything else.",
-send:"Prepare my request",
-out_note:"Open your request in your email app to send it to {email}. If nothing opens, copy it and email it yourself. This page can’t send messages on its own.",
-out_note_cal:"Open your request in your email app to send it to {email}. If nothing opens, copy it and email it yourself, or use the booking calendar. This page can’t send messages on its own.",
+send:"Send request",
+out_note:"Your request is ready. Open it in your email app to send it to {email}, or copy it and email it yourself.",
+out_note_cal:"Your request is ready. Open it in your email app to send it to {email}, or copy it and email it yourself. You can also use the booking calendar.",
 copy:"Copy request",copied:"Copied",copy_fail:"Select the text and copy it manually.",
 m_hello:"Hello, I’m {n}.",m_book:"I’d like to book a lesson.",m_intro:"I’d like to book the free introductory consultation.",m_question:"I have a question.",
 m_len:"Lesson length",m_level:"Level",m_days:"Preferred days",m_time:"Time of day",m_email:"Email",
 faq_h2:"Frequently asked questions",
 fq1:"Are lessons online or in person?",fa1:"Both. I teach online by video call (Zoom) and in person in Toronto, ON.",
 fq2:"Do I need previous French knowledge?",fa2:"No. Complete beginners are welcome, and we start from wherever you are.",
-fq3:"What materials are provided?",fa3:"I prepare examples and practice exercises around your goals. <span class='ph'>[Add anything else you provide, such as worksheets, audio or lesson summaries.]</span>",
-fq4:"How do payments and cancellations work?",fa4:"[State your payment methods, when payment is due and your cancellation notice period.]",
+fq3:"What materials are provided?",fa3:"I prepare examples and practice exercises around your goals.",
+err_fields:"Please enter your name and a valid email so I can reply.",sending:"Sending…",sent_ok:"Thank you! Your request was sent. I’ll reply by email soon.",send_fail:"Your request couldn’t be sent. You can email it to {email} instead.",
+pay_note:"Payment is by e-transfer. No refund if a lesson is cancelled within 1 day of its start time.",
+fq4:"How do payments and cancellations work?",fa4:"Payment is by e-transfer. No refund if a lesson is cancelled within 1 day of its start time.",
 foot:"Merci, et à bientôt."
 },
 fr:{
 skip:"Aller au contenu",
-strip:"Le texte encadré est un texte modèle. Remplacez-le par vos informations avant de partager cette page.",
-hide:"Masquer",
 nav_about:"À propos",nav_services:"Services",nav_quiz:"Test de niveau",nav_pricing:"Tarifs",nav_reviews:"Avis",nav_faq:"FAQ",
 cta_book:"Réserver un cours",cta_services:"Découvrir mes services",cta_now:"Réserver",cta_intro:"Réserver l’essai gratuit",
 hero_eyebrow:"Cours particuliers de français · Toronto et en ligne",
@@ -651,29 +640,29 @@ s4_h:"Français scolaire et universitaire",s4_p:"Aide aux devoirs, grammaire, le
 s5_h:"TEF Canada et TCF Canada",s5_p:"Entraînement en lecture, compréhension orale, écriture et expression orale, avec des commentaires clairs sur vos réponses écrites et orales.",
 s6_h:"Cours pour adultes",s6_p:"Le français pour le travail, les voyages, l’installation au Canada et la vie de tous les jours, avec des cours adaptés à vos besoins.",
 quiz_h2:"Trouvez votre niveau de français",
-quiz_p:"Cinq questions rapides sur ce que vous savez déjà faire. Vous obtenez un niveau CECRL estimé et un cours conseillé.",
-q_of:"Question {n} sur 5",
-q1:"Je sais saluer, me présenter et compter jusqu’à vingt.",
-q2:"Je sais commander au restaurant, demander mon chemin et décrire ma journée.",
-q3:"Je sais parler du passé et du futur, et raconter une courte histoire.",
-q4:"Je comprends une conversation à vitesse normale et je sais expliquer mon opinion.",
-q5:"Je sais parler de sujets abstraits et écrire un courriel ou un essai bien structuré.",
-a0:"Pas encore",a1:"Avec effort",a2:"Facilement",back:"← Retour",
+quiz_p:"Quinze questions courtes, du niveau débutant au niveau avancé. Vous obtenez un niveau CECRL estimé, un score par niveau et un cours conseillé.",
+q_of:"Question {n} sur 15",pick_best:"Choisissez la meilleure réponse",dont_know:"Je ne sais pas",score:"Vous avez répondu correctement à {s} questions sur {n}.",
+ld0:"Vous commencez tout juste. Les sons, les salutations et les bases du quotidien sont les premières étapes.",
+ld1:"Vous comprenez et utilisez des expressions familières du quotidien et vous savez vous présenter.",
+ld2:"Vous gérez des situations simples et courantes et vous parlez du passé et du futur proche.",
+ld3:"Vous vous débrouillez dans la plupart des situations quotidiennes et vous racontez des événements passés.",
+ld4:"Vous comprenez des textes complexes et vous vous exprimez avec aisance et précision sur de nombreux sujets.",
+ld5:"Vous comprenez des textes exigeants et vous utilisez le français avec souplesse pour le travail et les études.",
+back:"← Retour",
 res_eb:"Votre niveau estimé",retake:"Refaire le test",res_sug:"Cours conseillé",
 lvl0:"Débutant",lvl1:"A1",lvl2:"A2",lvl3:"B1",lvl4:"B2",lvl5:"C1",
-sug0:"Français pour débutants, cours de 45 minutes. Nous commençons par les sons, les phrases clés et des conversations simples.",
-sug1:"Français pour débutants ou Conversation et prononciation, cours de 45 minutes.",
-sug2:"Conversation et prononciation avec un peu de grammaire, cours de 45 minutes.",
-sug3:"Grammaire, lecture et écriture en plus de la conversation, 45 ou 60 minutes.",
+sug0:"Français pour débutants, cours de 30 minutes. Nous commençons par les sons, les phrases clés et des conversations simples.",
+sug1:"Français pour débutants ou Conversation et prononciation, cours de 30 minutes.",
+sug2:"Conversation et prononciation avec un peu de grammaire, cours de 30 minutes.",
+sug3:"Grammaire, lecture et écriture en plus de la conversation, 30 ou 60 minutes.",
 sug4:"Cours particuliers sur mesure ou préparation aux examens, 60 minutes.",
 sug5:"Cours particuliers sur mesure axés sur les nuances, le registre et l’écrit, 60 minutes.",
 res_note:"Il s’agit d’une auto-évaluation, pas d’un test officiel du CECRL. Nous pourrons confirmer votre niveau lors d’un premier cours.",
-pr_h2:"Forfaits et tarifs",pr_p:"Cours individuels, en ligne ou en personne à Toronto. Les prix ci-dessous sont des exemples à remplacer.",
-d30:"Cours de 30 minutes",d45:"Cours de 45 minutes",d60:"Cours de 60 minutes",per:"par cours",
+pr_h2:"Forfaits et tarifs",pr_p:"Cours individuels, en ligne ou en personne à Toronto.",
+d30:"Cours de 30 minutes",d60:"Cours de 60 minutes",per:"par cours",
 p30a:"Une compétence ou un thème ciblé",p30b:"Court échauffement à l’oral",p30c:"Petit exercice pratique",
-p45a:"Conversation et une compétence",p45b:"Corrections expliquées au fil du cours",p45c:"Exercices d’entraînement après le cours",
 p60a:"Travail approfondi : grammaire, écriture ou épreuves d’examen",p60b:"Pratique orale prolongée",p60c:"Résumé écrit du cours",
-intro_h:"Consultation d’introduction gratuite",optional:"(facultatif)",
+intro_h:"Consultation d’introduction gratuite",
 tef_eb:"Programme longue durée",
 tef_h:"Préparation au français pour la résidence permanente",
 tef_p:"Un programme structuré sur plusieurs mois pour celles et ceux qui ont besoin d’un résultat officiel de test de français pour une demande de résidence permanente. Il s’adresse aux étudiants et aux professionnels, que vous débutiez en français ou que vous approfondissiez vos acquis.",
@@ -686,10 +675,10 @@ ph1_h:"Évaluer et planifier",ph1_p:"Évaluation de niveau, objectif de score et
 ph2_h:"Bâtir les bases",ph2_p:"Grammaire, vocabulaire et prononciation pour le niveau visé.",
 ph3_h:"Travailler les quatre compétences",ph3_p:"Compréhension orale, lecture, écriture et expression orale, comme l’examen les évalue.",
 ph4_h:"Pratique et commentaires",ph4_p:"Entraînement aux quatre compétences évaluées, avec des commentaires clairs sur vos réponses écrites et orales.",
-tf_dur:"Durée",tf_dur_v:"[ex. 3 à 6 mois]",
-tf_sess:"Séances",tf_sess_v:"[ex. 2 par semaine, 60 minutes]",
-tf_price:"Tarif",tf_price_v:"[Tarif mensuel ou pour tout le programme]",
-tf_tz:"Fuseaux horaires",tf_tz_v:"[Indiquez vos fuseaux horaires]",
+tf_dur:"Durée",tf_dur_v:"3 à 6 mois, selon votre niveau de départ et votre score visé",
+tf_sess:"Séances",tf_sess_v:"2 cours par semaine, de 60 minutes chacun",
+tf_price:"Tarif",tf_price_v:"Tarif personnalisé. Contactez-moi pour un devis.",
+tf_tz:"Fuseaux horaires",tf_tz_v:"EST / HNE (heure de l’Est)",
 intro_p:"Un court échange sur vos objectifs, une vérification rapide de votre niveau, et l’occasion de voir si nous nous entendons bien.",
 why_eb:"Pourquoi moi",why_h2:"Pourquoi apprendre avec moi ?",
 w1_h:"Un plan d’apprentissage personnalisé",w1_p:"Vos objectifs définissent le programme, pas un manuel imposé.",
@@ -697,10 +686,6 @@ w2_h:"Des cours interactifs et vivants",w2_p:"Vous parlez la plupart du temps, a
 w3_h:"Des horaires flexibles en ligne",w3_p:"Apprenez de n’importe où et réservez les horaires qui vous conviennent.",
 w4_h:"Un cadre bienveillant et encourageant",w4_p:"Les erreurs font partie de l’apprentissage, et chaque cours est un espace sûr pour essayer.",
 w5_h:"Suivi des progrès et exercices pratiques",w5_p:"Des prochaines étapes claires et des exercices concrets pour mesurer vos progrès.",
-rev_h2:"Témoignages d’élèves",
-rev_q:"[Collez ici un vrai avis d’élève, avec ses propres mots.]",
-rev_c:"[Prénom de l’élève · niveau · ce qu’il ou elle a accompli]",
-rev_note:"N’ajoutez que de vrais avis de vos élèves, avec leur accord.",
 book_eb:"Réservation et contact",book_h2:"Réservez un cours ou posez une question",
 book_p:"Choisissez un horaire qui vous convient, ou envoyez d’abord une question. Je vous répondrai avec mes disponibilités.",
 cal_btn:"Ouvrir mon agenda de réservation",c_email:"Courriel",c_social:"LinkedIn",
@@ -709,17 +694,19 @@ l_len:"Durée du cours",l_level:"Niveau actuel",lv_unsure:"Je ne sais pas",lv_be
 l_day:"Jours préférés",day_any:"Peu importe",day_wk:"En semaine",day_we:"Le week-end",
 l_time:"Moment de la journée",t_am:"Matin",t_pm:"Après-midi",t_eve:"Soir",
 l_name:"Votre nom",l_email:"Votre courriel",l_msg:"Message",ph_msg:"Parlez-moi de vos objectifs, de vos échéances ou de tout autre détail.",
-send:"Préparer ma demande",
-out_note:"Ouvrez votre demande dans votre messagerie pour l’envoyer à {email}. Si rien ne s’ouvre, copiez-la et envoyez-la vous-même. Cette page ne peut pas envoyer de message seule.",
-out_note_cal:"Ouvrez votre demande dans votre messagerie pour l’envoyer à {email}. Si rien ne s’ouvre, copiez-la et envoyez-la vous-même, ou utilisez l’agenda de réservation. Cette page ne peut pas envoyer de message seule.",
+send:"Envoyer la demande",
+out_note:"Votre demande est prête. Ouvrez-la dans votre messagerie pour l’envoyer à {email}, ou copiez-la et envoyez-la vous-même.",
+out_note_cal:"Votre demande est prête. Ouvrez-la dans votre messagerie pour l’envoyer à {email}, ou copiez-la et envoyez-la vous-même. Vous pouvez aussi utiliser l’agenda de réservation.",
 copy:"Copier la demande",copied:"Copié",copy_fail:"Sélectionnez le texte et copiez-le manuellement.",
 m_hello:"Bonjour, je m’appelle {n}.",m_book:"Je voudrais réserver un cours.",m_intro:"Je voudrais réserver la consultation d’introduction gratuite.",m_question:"J’ai une question.",
 m_len:"Durée du cours",m_level:"Niveau",m_days:"Jours préférés",m_time:"Moment de la journée",m_email:"Courriel",
 faq_h2:"Questions fréquentes",
 fq1:"Les cours ont-ils lieu en ligne ou en personne ?",fa1:"Les deux. J’enseigne en ligne par appel vidéo (Zoom) et en personne à Toronto (Ontario).",
 fq2:"Faut-il déjà connaître le français ?",fa2:"Non. Les débutants complets sont les bienvenus, et nous partons de votre niveau.",
-fq3:"Quel matériel est fourni ?",fa3:"Je prépare des exemples et des exercices pratiques adaptés à vos objectifs. <span class='ph'>[Ajoutez ce que vous fournissez d’autre : fiches, audio, résumés de cours.]</span>",
-fq4:"Comment fonctionnent le paiement et les annulations ?",fa4:"[Indiquez vos modes de paiement, l’échéance du paiement et votre délai d’annulation.]",
+fq3:"Quel matériel est fourni ?",fa3:"Je prépare des exemples et des exercices pratiques adaptés à vos objectifs.",
+err_fields:"Veuillez saisir votre nom et un courriel valide pour que je puisse vous répondre.",sending:"Envoi en cours…",sent_ok:"Merci ! Votre demande a été envoyée. Je vous répondrai par courriel bientôt.",send_fail:"Votre demande n’a pas pu être envoyée. Vous pouvez l’envoyer par courriel à {email}.",
+pay_note:"Le paiement se fait par virement Interac. Aucun remboursement si un cours est annulé moins d’un jour avant son début.",
+fq4:"Comment fonctionnent le paiement et les annulations ?",fa4:"Le paiement se fait par virement Interac. Aucun remboursement si un cours est annulé moins d’un jour avant son début.",
 foot:"Merci, et à bientôt."
 }};
 
@@ -731,25 +718,67 @@ function phWrap(v,def){return v===def?'<span class="ph">'+v+'</span>':v}
 function fmt(s){return s.replace(/\{name\}/g,phWrap(CONFIG.name,DEFAULTS.name)).replace(/\{email\}/g,phWrap(CONFIG.email,DEFAULTS.email))}
 function T(k){return I[lang][k]||""}
 
-function levelIndex(){var c=0;while(c<5&&ans[c]===2)c++;return c}
 var LEVELVAL=["beginner","A1","A2","B1","B2","C1"];
 var LADDER=["A1","A2","B1","B2","C1","C2"];
-
+/* 15 questions, 3 per level (A1 to C1). The first option of each question is the correct one; options are shuffled when shown. */
+var QZ=[
+{l:1,q:"Bonjour, je ___ Marie.",o:["m’appelle","appelle","t’appelle","appeler"]},
+{l:1,q:"Il ___ une pomme.",o:["mange","manges","mangeons","manger"]},
+{l:1,q:{en:"How do you say “thank you” in French?",fr:"Comment dit-on « thank you » en français ?"},o:["Merci","S’il vous plaît","Pardon","Bonsoir"]},
+{l:2,q:"Hier, je ___ au cinéma avec mes amis.",o:["suis allé","ai allé","vais","irai"]},
+{l:2,q:"Je voudrais ___ eau, s’il vous plaît.",o:["de l’","du","des","un"]},
+{l:2,q:"Demain, nous ___ chez mes parents.",o:["allons","sommes allés","allions","étions allés"]},
+{l:3,q:"Quand j’étais petit, je ___ souvent au parc.",o:["jouais","ai joué","jouerai","joue"]},
+{l:3,q:"Si j’avais plus de temps, je ___ plus de sport.",o:["ferais","fais","ferai","ferait"]},
+{l:3,q:"C’est le livre ___ je t’ai parlé.",o:["dont","que","qui","où"]},
+{l:4,q:"Il faut que tu ___ ton travail avant ce soir.",o:["finisses","finis","finiras","as fini"]},
+{l:4,q:"Bien qu’il ___ fatigué, il a continué à travailler.",o:["soit","est","sera","serait"]},
+{l:4,q:"Elle m’a dit qu’elle ___ ce film.",o:["avait déjà vu","a déjà vu","aurait déjà vu","voyait déjà"]},
+{l:5,q:"Les mesures que le gouvernement a ___ hier ont été critiquées.",o:["annoncées","annoncé","annoncée","annoncés"]},
+{l:5,q:{en:"Which word is closest in meaning to « néanmoins »?",fr:"Quel mot est le plus proche de « néanmoins » ?"},o:["cependant","donc","puisque","ainsi"]},
+{l:5,q:"Quoi qu’il ___, nous partirons demain.",o:["arrive","arrivera","arrivait","est arrivé"]}
+];
+var ORD=[];
+function shuffled(n){var a=[],i,j,t;for(i=0;i<n;i++)a.push(i);for(i=n-1;i>0;i--){j=Math.floor(Math.random()*(i+1));t=a[i];a[i]=a[j];a[j]=t}return a}
+function scoreByLevel(){
+  var r=[0,0,0,0,0,0];
+  QZ.forEach(function(q,i){if(ans[i]===0)r[q.l]++});
+  return r;
+}
+/* Level = highest level passed (2 of 3 right), with at least 2/3 right across every level up to it. */
+function levelIndex(){
+  var sc=scoreByLevel(),cum=0,best=0;
+  for(var L=1;L<=5;L++){cum+=sc[L];if(sc[L]>=2&&cum>=2*L)best=L}
+  return best;
+}
 function renderQuiz(){
   var box=$("#quizBody");if(!box)return;
-  if(qi<5){
-    var h='<div class="q-meta"><span>'+T("q_of").replace("{n}",qi+1)+'</span></div>'
-      +'<div class="q-bar"><span style="width:'+(qi/5*100)+'%"></span></div>'
-      +'<p class="q-text">'+T("q"+(qi+1))+'</p><div class="opts">';
-    [2,1,0].forEach(function(v){h+='<button type="button" class="opt" data-act="ans" data-v="'+v+'">'+T("a"+v)+'</button>'});
-    h+='</div>';
+  var N=QZ.length;
+  if(qi<N){
+    var q=QZ[qi];
+    if(!ORD[qi])ORD[qi]=shuffled(q.o.length);
+    var qt=typeof q.q==="string"?q.q:q.q[lang];
+    var h='<div class="q-meta"><span>'+T("q_of").replace("{n}",qi+1)+'</span><span>'+T("pick_best")+'</span></div>'
+      +'<div class="q-bar"><span style="width:'+(qi/N*100)+'%"></span></div>'
+      +'<p class="q-text">'+qt+'</p><div class="opts">';
+    ORD[qi].forEach(function(k){h+='<button type="button" class="opt" data-act="ans" data-v="'+k+'">'+q.o[k]+'</button>'});
+    h+='<button type="button" class="opt opt-dk" data-act="ans" data-v="-1">'+T("dont_know")+'</button></div>';
     if(qi>0)h+='<button type="button" class="linkbtn" data-act="back">'+T("back")+'</button>';
     box.innerHTML=h;
   }else{
-    var c=levelIndex();
+    var c=levelIndex(),sc=scoreByLevel(),total=sc[1]+sc[2]+sc[3]+sc[4]+sc[5];
     var lad='<ol class="ladder">'+LADDER.map(function(l,i){return '<li class="'+(i===c-1?'on':'')+'">'+l+'</li>'}).join("")+'</ol>';
+    var bd='<div class="bd">';
+    for(var L=1;L<=5;L++){
+      bd+='<div class="bd-row"><span class="bd-l">'+LADDER[L-1]+'</span><span class="pips" aria-hidden="true">';
+      for(var p=0;p<3;p++)bd+='<i class="'+(p<sc[L]?'f':'')+'"></i>';
+      bd+='</span><span class="bd-n">'+sc[L]+'/3</span></div>';
+    }
+    bd+='</div>';
     box.innerHTML='<div class="res"><p class="eyebrow">'+T("res_eb")+'</p>'
       +'<div class="res-level">'+T("lvl"+c)+'</div>'+lad
+      +'<p style="margin-top:1rem">'+T("ld"+c)+'</p>'
+      +'<p class="score">'+T("score").replace("{s}",total).replace("{n}",N)+'</p>'+bd
       +'<p class="sug" style="margin-top:1.2rem"><strong>'+T("res_sug")+':</strong> '+T("sug"+c)+'</p>'
       +'<div style="display:flex;gap:.7rem;flex-wrap:wrap"><a class="btn btn-primary js-book js-quizbook" href="#book" data-lv="'+LEVELVAL[c]+'">'+T("cta_intro")+'</a>'
       +'<button type="button" class="btn btn-ghost" data-act="retake">'+T("retake")+'</button></div>'
@@ -789,7 +818,7 @@ document.addEventListener("click",function(e){
     var a=t.getAttribute("data-act");
     if(a==="ans"){ans[qi]=+t.getAttribute("data-v");qi++;renderQuiz()}
     else if(a==="back"){qi=Math.max(0,qi-1);renderQuiz()}
-    else if(a==="retake"){qi=0;ans=[];renderQuiz()}
+    else if(a==="retake"){qi=0;ans=[];ORD=[];renderQuiz()}
     return;
   }
   var q=e.target.closest(".js-quizbook");
@@ -820,10 +849,26 @@ function buildOut(){
   d("outNote").innerHTML=fmt(CONFIG.bookingUrl?T("out_note_cal"):T("out_note"));
   d("mailBtn").href="mailto:"+CONFIG.email+"?subject="+encodeURIComponent("Parlons Français – "+sel("f-intent"))+"&body="+encodeURIComponent(d("outText").value);
 }
-$("#reqForm").addEventListener("submit",function(e){
-  e.preventDefault();
+function showFallback(){
   $("#out").hidden=false;buildOut();$("#copyState").textContent="";
   $("#out").scrollIntoView({behavior:"smooth",block:"nearest"});
+}
+$("#reqForm").addEventListener("submit",function(e){
+  e.preventDefault();
+  var form=e.target,st=$("#formStatus"),btn=form.querySelector('button[type="submit"]');
+  st.textContent="";
+  if(!CONFIG.formEndpoint){showFallback();return}
+  var nm=$("#f-name").value.trim(),em=$("#f-email").value.trim();
+  if(!nm||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){st.textContent=T("err_fields");return}
+  buildOut();
+  var payload={name:nm,email:em,subject:"Parlons Français – new request",from_name:"Parlons Français website",message:$("#outText").value};
+  if(CONFIG.formKey)payload.access_key=CONFIG.formKey;
+  btn.disabled=true;st.textContent=T("sending");
+  fetch(CONFIG.formEndpoint,{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(payload)})
+    .then(function(r){return r.json().catch(function(){return {}}).then(function(j){if(!r.ok||j.success===false)throw new Error("send")})})
+    .then(function(){st.textContent=T("sent_ok");form.reset();$("#out").hidden=true})
+    .catch(function(){st.textContent=T("send_fail").replace("{email}",CONFIG.email);showFallback()})
+    .then(function(){btn.disabled=false});
 });
 $("#copyBtn").addEventListener("click",function(){
   var ta=$("#outText"),st=$("#copyState");
@@ -838,14 +883,13 @@ $("#copyBtn").addEventListener("click",function(){
   }else{
     $$(".js-cal").forEach(function(a){a.hidden=true});
   }
-  if(CONFIG.photoSrc){var p=$("#photo");p.src=CONFIG.photoSrc;p.hidden=false;$("#photoEmpty").hidden=true}
+  if(CONFIG.photoSrc){var p=$("#photo");p.alt=CONFIG.name;p.onerror=function(){p.hidden=true;$("#photoEmpty").hidden=false};p.src=CONFIG.photoSrc;p.hidden=false;$("#photoEmpty").hidden=true}
   wireBook();
   $("#emailShow").href="mailto:"+CONFIG.email;
   $("#copyright").textContent="© "+new Date().getFullYear()+" "+CONFIG.name;
 })();
 
 $$(".lang button").forEach(function(b){b.addEventListener("click",function(){applyLang(b.getAttribute("data-lang"))})});
-$("#stripHide").addEventListener("click",function(){$("#strip").hidden=true});
 
 /* scroll lift */
 (function(){
